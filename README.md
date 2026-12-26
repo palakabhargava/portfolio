@@ -4,7 +4,6 @@
 
 A futuristic, single-page personal portfolio for **Palaka Bhargava Venkata Ramudu**, showcasing skills, projects, education, certifications, and blog posts — designed with a clean, glassmorphic, tech-focused aesthetic.
 
-
 ---
 
 ## ✨ Features
@@ -22,7 +21,7 @@ A futuristic, single-page personal portfolio for **Palaka Bhargava Venkata Ramud
 
 ## 🛠 Tech Stack
 
-| Layer | Tech |
+| **Layer** | **Tech** |
 |---|---|
 | Framework | [TanStack Start](https://tanstack.com/start) (React 19 + Vite 7) |
 | Styling | Tailwind CSS v4 + custom design tokens (`oklch`) |
@@ -35,7 +34,7 @@ A futuristic, single-page personal portfolio for **Palaka Bhargava Venkata Ramud
 
 ## 📁 Project Structure
 
-```
+```text
 .
 ├── public/
 │   ├── resume.pdf              # Downloadable resume
@@ -61,30 +60,37 @@ A futuristic, single-page personal portfolio for **Palaka Bhargava Venkata Ramud
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Bun](https://bun.sh) (recommended) or Node.js 20+
+
+- [Bun](https://bun.sh/) (recommended) or Node.js 20+
 
 ### Install dependencies
+
 ```bash
 bun install
 ```
 
 ### Run development server
+
 ```bash
 bun run dev
 ```
+
 The app will be available at `http://localhost:5173`.
 
 ### Build for production
+
 ```bash
 bun run build
 ```
 
 ### Preview the production build
+
 ```bash
 bun run preview
 ```
 
 ### Lint & format
+
 ```bash
 bun run lint
 bun run format
@@ -107,14 +113,14 @@ bun run format
 
 ## 📜 Certifications Included
 
-| # | Certificate | Issuer |
+| **#** | **Certificate** | **Issuer** |
 |---|---|---|
 | 1 | AWS Academy Graduate | AWS Academy |
 | 2 | Java | Infosys Springboard |
 | 3 | Python | Infosys Springboard |
 | 4 | HTML, CSS, JavaScript | Infosys Springboard |
-| 5 | Building with AI | Sailor Academy |
-| 6 | Fullstack GUI & Web Dev with Python | AIM Technologies *(coming soon)* |
+| 5 | Artificial Intelligence | Saylor Academy |
+| 6 | Full Stack GUI & Web Development with Python | AIM Technologies |
 
 ---
 
@@ -131,7 +137,7 @@ All colors and spacing pull from CSS custom properties — no hard-coded hex val
 
 ## 📦 Updating Content
 
-| Want to update… | Edit |
+| **Want to update…** | **Edit** |
 |---|---|
 | Resume PDF | Replace `public/resume.pdf` |
 | Certificate PDFs | Replace files in `public/certs/` |
@@ -143,7 +149,9 @@ All colors and spacing pull from CSS custom properties — no hard-coded hex val
 ## 📬 Contact
 
 **Palaka Bhargava Venkata Ramudu**
+
 Java Backend Developer
+
 🌍 Languages: English · Telugu
 
 ---
