@@ -264,7 +264,7 @@
   display: none; align-items: center; justify-content: center; z-index: 100; padding: 1rem;
 }
 .modal-backdrop.open { display: flex; }
-.modal-card { max-width: 560px; width: 100%; padding: 2rem; border-radius: 1rem; }
+.modal-card { max-width: 560px; width: 100%; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 2rem; border-radius: 1rem; }
 
 /* Form inputs */
 .field {
@@ -275,3 +275,75 @@
 }
 .field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(248,152,32,0.15); }
 .field::placeholder { color: var(--muted-foreground); }
+
+/* RESPONSIVE HERO IMPROVEMENTS */
+
+#home > div:first-of-type,
+#home > div:last-of-type {
+  min-width: 0;
+}
+
+#home > div:first-of-type {
+  flex: 1 1 0%;
+  max-width: 680px;
+}
+
+#home > div:last-of-type {
+  flex: 1 1 0%;
+}
+
+#home .avatar-orb {
+  width: clamp(220px, 28vw, 280px);
+  height: clamp(220px, 28vw, 280px);
+}
+
+#home h1 {
+  overflow-wrap: normal;
+}
+
+@media (min-width: 768px) {
+  #home {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 767px) {
+  #home {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 4rem;
+    gap: 2.5rem;
+  }
+
+  #home > div:first-of-type {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #home h1 {
+    font-size: clamp(2.5rem, 9vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  #home > div:first-of-type > div:last-child {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  #home > div:last-of-type {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  #home .avatar-orb {
+    width: clamp(190px, 62vw, 240px);
+    height: clamp(190px, 62vw, 240px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .float,
+  #home .glow-pulse {
+    animation: none;
+  }
+}

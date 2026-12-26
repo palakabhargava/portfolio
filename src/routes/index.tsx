@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Palaka Bhargava — Java Backend Developer Portfolio" },
+      { title: "Palaka Bhargava - Java Backend Developer Portfolio" },
       {
         name: "description",
         content:
-          "Portfolio of Palaka Bhargava Venkata Ramudu — Java Backend Developer building scalable backend systems with Java, Python and modern web tech.",
+          "Portfolio of Palaka Bhargava Venkata Ramudu - Java Backend Developer building scalable backend systems with Java, Python and modern web tech.",
       },
-      { property: "og:title", content: "Palaka Bhargava — Java Backend Developer" },
+      { property: "og:title", content: "Palaka Bhargava - Java Backend Developer" },
       {
         property: "og:description",
         content: "Building Scalable Backend Systems with Java.",
@@ -24,90 +24,119 @@ const SECTIONS = ["home", "about", "skills", "projects", "blog", "education", "c
 
 const SKILLS = {
   Programming: [
-    { name: "Java", level: 80 },
-    { name: "Python", level: 70 },
+    { name: "Java" },
+    { name: "Python" },
+    { name: "JavaScript" },
+    { name: "SQL" },
+  ],
+  Backend: [
+    { name: "Spring Boot" },
+    { name: "Spring Framework" },
+    { name: "Spring Data JPA" },
+    { name: "Hibernate" },
+    { name: "REST APIs" },
+    { name: "Node.js" },
+    { name: "Express.js" },
+  ],
+  Databases: [
+    { name: "PostgreSQL" },
+    { name: "MySQL" },
+    { name: "MongoDB" },
+    { name: "Firebase" },
+    { name: "Supabase" },
   ],
   Frontend: [
-    { name: "HTML", level: 88 },
-    { name: "CSS", level: 82 },
-    { name: "JavaScript", level: 75 },
+    { name: "HTML" },
+    { name: "CSS" },
+    { name: "React (Foundational)" },
+    { name: "Tailwind CSS" },
   ],
-  "Core Concepts": [
-    { name: "Data Structures", level: 60 },
-    { name: "OOP", level: 80 },
-    { name: "AI / ML / DL", level: 50 },
+  Tools: [
+    { name: "Git" },
+    { name: "GitHub" },
+    { name: "IntelliJ IDEA" },
+    { name: "Eclipse" },
+    { name: "VS Code" },
+    { name: "Postman" },
+    { name: "Maven" },
+    { name: "pgAdmin" },
+    { name: "MySQL Workbench" },
+    { name: "Swagger / OpenAPI" },
   ],
-  "Soft Skills": [
-    { name: "Communication", level: 85 },
-    { name: "Teaching", level: 80 },
+  "Additional Exposure": [
+    { name: "Spring Security" },
+    { name: "Kafka" },
+    { name: "WebSocket" },
+    { name: "JWT" },
+    { name: "AWS Fundamentals" },
+    { name: "Docker Fundamentals" },
   ],
 };
 
 const BLOG_POSTS = [
   {
-    title: "Getting Started with Java Backend Development",
-    desc: "A roadmap from JVM fundamentals to building your first Spring Boot service that ships.",
-    body: "Java backend development starts with understanding the JVM, then progresses through core APIs, concurrency, and frameworks like Spring Boot. Build small services first — REST endpoints with persistence — and gradually layer in caching, messaging, and observability. The goal isn't to learn every framework, but to internalize patterns: clean separation, testability, and graceful failure.",
-    tag: "Backend",
+    title: "Building Java Backend Applications with Spring Boot",
+    desc: "Learning backend architecture through Java and Spring Boot project development.",
+    body: "My project experience with Java and Spring Boot has introduced me to building backend applications using controllers, services, repositories, and REST endpoints. Through projects such as Watcher AI, ShopSphere, and Employee Management Backend, I have explored CRUD operations, application structure, dependency injection, and backend development practices. I am continuing to strengthen my understanding through hands-on implementation.",
+    tag: "Java Backend",
   },
   {
-    title: "Understanding REST APIs",
-    desc: "Resources, verbs, status codes — the contract that powers nearly every modern web app.",
-    body: "REST is less a protocol and more a discipline: model your domain as resources, use HTTP verbs predictably, and let status codes carry meaning. A great API is one a new developer can read and immediately reason about. Pair it with versioning, idempotency, and clear error envelopes.",
-    tag: "API",
+    title: "Understanding REST APIs and Backend Integration",
+    desc: "Exploring REST endpoints, HTTP communication, and integration between application components.",
+    body: "Working on backend projects has given me practical exposure to REST API development and application integration. I have worked with endpoint development, request and response handling, and connecting backend services with application components. My Real-Time Notification System project also introduced me to Kafka and WebSocket-based communication. I am continuing to improve my understanding of API design and reliable backend integration.",
+    tag: "REST APIs",
   },
   {
-    title: "Basics of Data Structures for Beginners",
-    desc: "Arrays, lists, maps and trees — the toolkit every backend engineer leans on daily.",
-    body: "Data structures decide how fast and memory-efficient your code is. Start with arrays and hash maps — they cover 80% of real problems. Then layer in stacks, queues, trees, and graphs as the problem demands. Practice by re-implementing them in Java; it makes the standard library feel like home.",
-    tag: "DSA",
+    title: "Working with JPA, Hibernate and Relational Databases",
+    desc: "Exploring database persistence and entity management in Java backend applications.",
+    body: "My Java backend projects have provided exposure to Spring Data JPA, Hibernate, and relational databases such as PostgreSQL and MySQL. I have worked with entity mapping, repository-based data access, and CRUD operations. These experiences are helping me understand how Java applications interact with databases and how persistence fits into backend application architecture.",
+    tag: "Databases",
   },
 ];
-
 const CERTS = [
-  { name: "AWS Academy Graduate", issuer: "AWS Academy", file: "/certs/aws.pdf" },
-  { name: "Java", issuer: "Infosys Springboard", file: "/certs/java.pdf" },
+  { name: "AWS Academy Cloud Foundations (45 Hours)", issuer: "AWS Academy", file: "/certs/aws.pdf" },
+  { name: "Java Programming Fundamentals", issuer: "Infosys Springboard", file: "/certs/java.pdf" },
   { name: "Python", issuer: "Infosys Springboard", file: "/certs/python.pdf" },
-  { name: "HTML, CSS, JavaScript", issuer: "Infosys Springboard", file: "/certs/html-css-js.pdf" },
-  { name: "Building with AI", issuer: "Sailor Academy", file: "/certs/ai.pdf" },
-  { name: "Fullstack GUI & Web Dev with Python", issuer: "AIM Technologies", file: null as string | null },
+  { name: "HTML, CSS & JavaScript", issuer: "Infosys Springboard", file: "/certs/html-css-js.pdf" },
+  { name: "Artificial Intelligence", issuer: "Saylor Academy", file: "/certs/ai.pdf" },
+  { name: "QT-101: Quantum Foundation and Applied Technologies", issuer: "QISE / WISER", file: "/certs/quantum.jpeg", verifyUrl: "https://www.qise.in/verify?no=QISE-EX-6NA5SL" },
+  { name: "Industrial Training - Full Stack GUI and Web Development with Python", issuer: "AIM Technologies", file: "/certs/aim-technologies-1.jpeg", secondFile: "/certs/aim-technologies-2.jpeg" },
 ];
 
 const EDUCATION = [
   {
-    title: "B.Tech — Computer Science",
+    title: "B.Tech - Computer Science",
     school: "Adikavi Nannaya University (AKNU)",
     place: "Rajamahendravaram",
-    period: "2024 – 2027",
-    detail: "CGPA: 8.5 (3-1) · 8.0 (2nd Year)",
+    period: "2024 - 2027 (Expected)",
+    detail: "Average SGPA across four completed semesters: 8.33/10",
   },
   {
-    title: "Diploma — Computer Science",
+    title: "Diploma - Computer Science",
     school: "Kakinada Institute of Engineering Technology (KIET)",
     place: "Korangi, Kakinada",
-    period: "2021 – 2024",
+    period: "2021 - 2024",
     detail: "Percentage: 85.45%",
   },
   {
     title: "SSC",
     school: "DAV Public School, Mothugudem",
     place: "",
-    period: "2020 – 2021",
-    detail: "CGPA: 9.7",
+    period: "2010 - 2021",
+    detail: "CGPA: 9.7/10",
   },
 ];
 
 const TYPING_PHRASES = [
   "Java Backend Developer",
-  "Problem Solver",
-  "Tech Enthusiast",
+  "Spring Boot Developer",
+  "REST API Developer",
 ];
 
 function Portfolio() {
   const [activeSection, setActiveSection] = useState("home");
   const [showTop, setShowTop] = useState(false);
   const [openPost, setOpenPost] = useState<number | null>(null);
-  const [formStatus, setFormStatus] = useState<string>("");
   const typingRef = useRef<HTMLSpanElement>(null);
 
   // Typing animation
@@ -187,12 +216,6 @@ function Portfolio() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setFormStatus("Message sent — I'll get back to you soon.");
-    (e.target as HTMLFormElement).reset();
-    setTimeout(() => setFormStatus(""), 4000);
-  };
 
   return (
     <div className="relative min-h-screen">
@@ -218,7 +241,7 @@ function Portfolio() {
         <nav className="mx-auto mt-4 flex max-w-6xl items-center justify-between rounded-full glass px-6 py-3">
           <a href="#home" className="flex items-center gap-2 font-display font-bold">
             <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground font-mono text-sm">
-              {"{}"}
+              PB
             </span>
             <span className="text-grad">PB</span>
           </a>
@@ -228,7 +251,7 @@ function Portfolio() {
               ["about", "About"],
               ["skills", "Skills"],
               ["projects", "Projects"],
-              ["blog", "Blog"],
+              ["blog", "Learning Notes"],
               ["education", "Education"],
               ["certs", "Certs"],
               ["contact", "Contact"],
@@ -252,7 +275,7 @@ function Portfolio() {
         {/* HERO */}
         <section
           id="home"
-          className="relative mx-auto flex min-h-screen max-w-6xl flex-col items-center justify-center px-6 pt-32 pb-16 md:flex-row md:gap-12"
+          className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col items-center justify-center px-6 pt-32 pb-16 md:flex-row md:gap-12"
         >
           {/* Code snippet background */}
           <pre className="code-bg absolute left-4 top-28 hidden w-1/2 lg:block">
@@ -289,20 +312,18 @@ public class ApiController {
               <span ref={typingRef} className="cursor-blink text-foreground" />
             </p>
             <p className="mt-6 max-w-xl text-[color:var(--muted-foreground)] leading-relaxed reveal">
-              Aspiring backend developer passionate about building scalable systems and
-              continuously improving technical skills. Currently focused on Java, clean
-              architecture, and the craft of writing code that survives production.
+              Computer Science undergraduate focused on Java backend development, with hands-on project experience building backend applications and REST APIs using Java, Spring Boot, Hibernate/JPA and relational databases. Currently seeking a Java Backend Developer internship to strengthen my engineering skills and contribute to real-world software projects.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 reveal">
               <a href="#projects" className="btn-primary">View Projects</a>
               <a href="/resume.pdf" download className="btn-ghost">
-                ⬇ Download Resume
+                Download Resume
               </a>
               <a href="#contact" className="btn-ghost">Contact Me</a>
             </div>
             <div className="mt-6 flex gap-4 text-sm text-[color:var(--muted-foreground)] reveal">
-              <span>🌐 English · తెలుగు</span>
-              <span>📍 India</span>
+              <span>Languages: English and Telugu</span>
+              <span>Based in India</span>
             </div>
           </div>
 
@@ -314,7 +335,7 @@ public class ApiController {
                 </div>
                 <div className="text-grad font-display text-7xl font-bold">PB</div>
                 <div className="mt-1 font-mono text-[10px] tracking-widest text-primary">
-                  JAVA · BACKEND
+                  JAVA | BACKEND
                 </div>
               </div>
             </div>
@@ -322,20 +343,28 @@ public class ApiController {
         </section>
 
         {/* ABOUT */}
-        <Section id="about" eyebrow="01 / about" title="A backend mind in training">
+        <Section id="about" eyebrow="01 / about" title="Focused on Java backend development">
           <div className="grid gap-6 md:grid-cols-3">
             <div className="glass tilt-card md:col-span-2 rounded-2xl p-8">
               <p className="text-lg leading-relaxed text-foreground">
-                Aspiring <span className="text-primary font-semibold">Backend developer</span>{" "}
-                with knowledge of Java and Python, seeking a virtual internship to build
-                strong skills in Data Structures and Machine Learning, gain real-world
-                project experience, and contribute effectively in a professional environment.
+                I'm a Java Backend Developer focused on building backend applications
+                and REST APIs using{" "}
+                <span className="text-primary font-semibold">
+                  Java, Spring Boot, Hibernate/JPA and relational databases
+                </span>.
+                Through projects such as Watcher AI, ShopSphere and the Real-Time
+                Notification System, I've explored backend development, database
+                integration, application architecture and real-time communication.
+                I'm continuously strengthening my problem-solving and software
+                engineering skills while preparing for professional backend
+                development opportunities.
               </p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
-                  ["⚙️", "Backend Systems", "APIs, services, data layers"],
-                  ["🌱", "Learning Mindset", "Always shipping, always reading"],
-                  ["✨", "Clean Code", "Readable, tested, intentional"],
+                  ["DEV", "Backend Development", "REST APIs, services and data layers"],
+                  ["BUILD", "Project Experience", "Building Java-based applications"],
+                  ["LEARN", "Continuous Learning", "Strengthening engineering fundamentals"],
                 ].map(([emoji, t, d]) => (
                   <div key={t} className="rounded-xl border border-[color:var(--border)] p-4">
                     <div className="text-2xl">{emoji}</div>
@@ -345,16 +374,17 @@ public class ApiController {
                 ))}
               </div>
             </div>
+
             <div className="glass tilt-card rounded-2xl p-8">
               <div className="font-mono text-xs text-[color:var(--muted-foreground)]">
                 ~ whoami
               </div>
               <div className="mt-3 space-y-3 font-mono text-sm">
-                <Row k="role" v="Backend Dev" />
-                <Row k="stack" v="Java · Python" />
-                <Row k="focus" v="DSA · ML" />
-                <Row k="status" v="Open to intern" highlight />
-                <Row k="languages" v="EN · తెలుగు" />
+                <Row k="role" v="Java Backend Dev" />
+                <Row k="stack" v="Java | Spring Boot" />
+                <Row k="focus" v="REST APIs | Databases" />
+                <Row k="status" v="Open to Internship" highlight />
+                <Row k="languages" v="English | Telugu" />
               </div>
             </div>
           </div>
@@ -368,19 +398,14 @@ public class ApiController {
                 <h3 className="font-display text-xl font-semibold">
                   <span className="text-primary">#</span> {cat}
                 </h3>
-                <div className="mt-5 space-y-4">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {items.map((s) => (
-                    <div key={s.name}>
-                      <div className="mb-1 flex justify-between text-sm">
-                        <span className="font-medium">{s.name}</span>
-                        <span className="font-mono text-[color:var(--muted-foreground)]">
-                          {s.level}%
-                        </span>
-                      </div>
-                      <div className="skill-bar">
-                        <div className="skill-fill" data-width={String(s.level)} />
-                      </div>
-                    </div>
+                    <span
+                      key={s.name}
+                      className="rounded-full border border-[color:var(--border)] px-3 py-2 text-sm font-mono text-foreground"
+                    >
+                      {s.name}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -391,73 +416,116 @@ public class ApiController {
         {/* PROJECTS */}
         <Section id="projects" eyebrow="03 / projects" title="Things I've built">
           <div className="grid gap-6 md:grid-cols-2">
+
             <article className="glass tilt-card rounded-2xl p-7">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-primary">// featured</span>
+                <span className="font-mono text-xs text-primary">// featured project</span>
                 <span className="font-mono text-xs text-[color:var(--muted-foreground)]">
-                  v1.0
+                  In Progress
                 </span>
               </div>
-              <h3 className="mt-3 font-display text-2xl font-bold">Basic Web Login Page</h3>
-              <p className="mt-2 text-[color:var(--muted-foreground)]">
-                Interactive login UI with smooth animations, fully responsive, built with
-                vanilla web tech and Bootstrap 5. Clean, user-friendly design focused on
-                accessibility and feel.
+              <h3 className="mt-3 font-display text-2xl font-bold">Watcher AI</h3>
+              <p className="mt-2 text-sm text-[color:var(--accent)]">
+                Final-Year Project | Dec 2026 - Present
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {["HTML", "CSS", "JavaScript", "Bootstrap 5"].map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full border border-[color:var(--border)] px-3 py-1 text-xs font-mono"
-                  >
-                    {t}
-                  </span>
+              <p className="mt-3 text-[color:var(--muted-foreground)] leading-relaxed">
+                A backend-focused application with modules for products, listings,
+                reviews, price and availability history, alerts and notifications.
+                AI-powered capabilities are planned for a later development phase.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["Java 21", "Spring Boot", "Spring Security", "JPA / Hibernate", "PostgreSQL", "Firebase Admin SDK"].map((t) => (
+                  <span key={t} className="rounded-full border border-[color:var(--border)] px-3 py-1 text-xs font-mono">{t}</span>
                 ))}
               </div>
-              <div className="mt-6 flex gap-3">
-                <a
-                  href="https://palakabhargava.github.io/basicwebapp/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary !py-2 !px-4 text-sm"
-                >
-                  ↗ Live Demo
-                </a>
-                <a
-                  href="https://github.com/palakabhargava"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost !py-2 !px-4 text-sm"
-                >
-                  GitHub
+            </article>
+
+            <article className="glass tilt-card rounded-2xl p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-primary">// e-commerce</span>
+                <span className="font-mono text-xs text-[color:var(--muted-foreground)]">
+                  In Progress
+                </span>
+              </div>
+              <h3 className="mt-3 font-display text-2xl font-bold">ShopSphere</h3>
+              <p className="mt-2 text-sm text-[color:var(--accent)]">
+                E-commerce Application | Aug 2026 - Present
+              </p>
+              <p className="mt-3 text-[color:var(--muted-foreground)] leading-relaxed">
+                An e-commerce application with product, order and review modules.
+                Its backend uses Java and Spring Boot, with a React frontend and
+                integration with a separate real-time notification service.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["Java", "Spring Boot", "Hibernate", "PostgreSQL", "React"].map((t) => (
+                  <span key={t} className="rounded-full border border-[color:var(--border)] px-3 py-1 text-xs font-mono">{t}</span>
+                ))}
+              </div>
+            </article>
+
+            <article className="glass tilt-card rounded-2xl p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-primary">// backend systems</span>
+                <span className="font-mono text-xs text-[color:var(--muted-foreground)]">
+                  Completed
+                </span>
+              </div>
+              <h3 className="mt-3 font-display text-2xl font-bold">Real-Time Notification System</h3>
+              <p className="mt-2 text-sm text-[color:var(--accent)]">
+                Backend Project | Jun - Jul 2026
+              </p>
+              <p className="mt-3 text-[color:var(--muted-foreground)] leading-relaxed">
+                A notification backend designed for notification processing,
+                database persistence and real-time delivery using messaging
+                and WebSocket communication.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["Java 17", "Spring Boot", "Spring Data JPA", "Apache Kafka", "WebSocket", "PostgreSQL"].map((t) => (
+                  <span key={t} className="rounded-full border border-[color:var(--border)] px-3 py-1 text-xs font-mono">{t}</span>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-mono">
+                <a href="https://github.com/palakabhargava/notification-engine" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  GitHub Repository -&gt;
                 </a>
               </div>
             </article>
 
-            <article className="glass tilt-card rounded-2xl p-7 flex flex-col justify-between">
-              <div>
-                <span className="font-mono text-xs text-[color:var(--accent)]">// next up</span>
-                <h3 className="mt-3 font-display text-2xl font-bold">More on the way</h3>
-                <p className="mt-2 text-[color:var(--muted-foreground)]">
-                  Currently working on backend services with Java, REST APIs, and
-                  database-backed apps. New projects landing here soon.
-                </p>
+            <article className="glass tilt-card rounded-2xl p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-primary">// web application</span>
+                <span className="font-mono text-xs text-[color:var(--muted-foreground)]">
+                  Deployed
+                </span>
               </div>
-              <pre className="mt-6 rounded-xl bg-black/30 p-4 font-mono text-xs text-[color:var(--muted-foreground)] overflow-x-auto">
-{`$ git status
-On branch main
-Your branch is ahead by ∞ commits.
-Changes to be made:
-  new file:  spring-boot-api/
-  new file:  jwt-auth-service/
-  new file:  data-structures-lab/`}
-              </pre>
+              <h3 className="mt-3 font-display text-2xl font-bold">RetroScope</h3>
+              <p className="mt-2 text-sm text-[color:var(--accent)]">
+                Movie Discovery Application | May - Jun 2026
+              </p>
+              <p className="mt-3 text-[color:var(--muted-foreground)] leading-relaxed">
+                A movie discovery application featuring authentication,
+                ratings and reviews, watchlists and administration functionality.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["React", "TypeScript", "Node.js", "Supabase", "PostgreSQL"].map((t) => (
+                  <span key={t} className="rounded-full border border-[color:var(--border)] px-3 py-1 text-xs font-mono">{t}</span>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-mono">
+                <a href="https://github.com/palakabhargava/retroscope" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  GitHub Repository -&gt;
+                </a>
+                <a href="https://retroscope.vercel.app" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  Live Demo -&gt;
+                </a>
+              </div>
             </article>
+
           </div>
         </Section>
 
         {/* BLOG */}
-        <Section id="blog" eyebrow="04 / blog" title="Notes & writing">
+        <Section id="blog" eyebrow="04 / learning" title="Technical Learning Notes">
           <div className="grid gap-6 md:grid-cols-3">
             {BLOG_POSTS.map((p, i) => (
               <article key={p.title} className="glass tilt-card rounded-2xl p-6 flex flex-col">
@@ -467,7 +535,7 @@ Changes to be made:
                   {p.desc}
                 </p>
                 <button onClick={() => setOpenPost(i)} className="mt-4 self-start link-blue text-sm font-medium">
-                  Read more →
+                  Explore Note
                 </button>
               </article>
             ))}
@@ -488,7 +556,7 @@ Changes to be made:
                     </div>
                     <p className="text-[color:var(--accent)] text-sm mt-0.5" style={{ color: "#4cb0d4" }}>
                       {e.school}
-                      {e.place ? ` · ${e.place}` : ""}
+                      {e.place ? ` | ${e.place}` : ""}
                     </p>
                     <p className="mt-1 text-sm text-[color:var(--muted-foreground)]">
                       {e.detail}
@@ -503,40 +571,60 @@ Changes to be made:
         {/* CERTIFICATIONS */}
         <Section id="certs" eyebrow="06 / certifications" title="Credentials">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTS.map((c) => {
-              const Wrapper: any = c.file ? "a" : "div";
-              const wrapperProps = c.file
-                ? { href: c.file, target: "_blank", rel: "noopener noreferrer" }
-                : {};
-              return (
-                <Wrapper
-                  key={c.name}
-                  {...wrapperProps}
-                  className={`glass tilt-card rounded-2xl p-5 flex items-start gap-4 transition ${
-                    c.file ? "hover:border-primary/40 cursor-pointer" : ""
-                  }`}
-                >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary text-lg">
-                    ✦
+            {CERTS.map((c) => (
+              <div
+                key={c.name}
+                className="glass tilt-card rounded-2xl p-5 flex items-start gap-4 transition hover:border-primary/40"
+              >
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary text-xs font-mono font-bold">
+                  CERT
+                </div>
+                <div className="flex-1">
+                  <div className="font-display font-semibold leading-tight">
+                    {c.name}
                   </div>
-                  <div className="flex-1">
-                    <div className="font-display font-semibold leading-tight">{c.name}</div>
-                    <div className="mt-1 text-xs font-mono text-[color:var(--muted-foreground)]">
-                      {c.issuer}
-                    </div>
+                  <div className="mt-1 text-xs font-mono text-[color:var(--muted-foreground)]">
+                    {c.issuer}
+                  </div>
+                  <div className="mt-2 flex flex-col items-start gap-2">
                     {c.file ? (
-                      <div className="mt-2 text-[11px] font-mono text-primary">
-                        view proof →
-                      </div>
+                      <a
+                        href={c.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-mono text-primary hover:underline"
+                      >
+                        {"secondFile" in c ? "View Certificate 1 ->" : "View Proof ->"}
+                      </a>
                     ) : (
-                      <div className="mt-2 text-[11px] font-mono text-[color:var(--muted-foreground)]/70">
-                        proof coming soon
+                      <div className="text-[11px] font-mono text-[color:var(--muted-foreground)]/70">
+                        Certificate document pending
                       </div>
                     )}
+                    {"secondFile" in c && c.secondFile && (
+                      <a
+                        href={c.secondFile}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-mono text-primary hover:underline"
+                      >
+                        View Certificate 2 -&gt;
+                      </a>
+                    )}
+                    {c.verifyUrl && (
+                      <a
+                        href={c.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-mono text-primary hover:underline"
+                      >
+                        Verify Online -&gt;
+                      </a>
+                    )}
                   </div>
-                </Wrapper>
-              );
-            })}
+                </div>
+              </div>
+            ))}
           </div>
         </Section>
 
@@ -554,7 +642,7 @@ Changes to be made:
                   href="https://github.com/palakabhargava"
                   label="GitHub"
                   handle="@palakabhargava"
-                  icon="⌥"
+                  icon="GH"
                 />
                 <SocialLink
                   href="https://www.linkedin.com/in/palaka-bhargava-venkata-ramudu-51a7023b2"
@@ -566,43 +654,35 @@ Changes to be made:
                   href="/resume.pdf"
                   label="Resume"
                   handle="View / Download PDF"
-                  icon="📄"
+                  icon="PDF"
                 />
               </div>
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="glass rounded-2xl p-7 md:col-span-3 space-y-4"
-            >
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input required name="name" placeholder="Your name" className="field" />
-                <input required type="email" name="email" placeholder="your@email.com" className="field" />
-              </div>
-              <textarea
-                required
-                name="message"
-                rows={5}
-                placeholder="Tell me about your project, role, or idea..."
-                className="field resize-none"
-              />
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-sm text-[color:var(--muted-foreground)]">
-                  {formStatus || "I usually reply within a day."}
-                </span>
-                <button type="submit" className="btn-primary">
-                  Send Message →
-                </button>
-              </div>
-            </form>
+            <div className="glass rounded-2xl p-7 md:col-span-3 flex flex-col justify-center">
+              <h3 className="font-display text-xl font-semibold">Let's connect</h3>
+              <p className="mt-3 text-sm text-[color:var(--muted-foreground)]">
+                Have an internship opportunity, collaboration, or a question about my projects?
+                Feel free to reach out by email.
+              </p>
+              <a
+                href="mailto:palakabhargava34@gmail.com?subject=Portfolio%20Inquiry"
+                className="btn-primary mt-6 inline-flex w-fit"
+              >
+                Email Me
+              </a>
+              <p className="mt-4 text-xs text-[color:var(--muted-foreground)]">
+                palakabhargava34@gmail.com
+              </p>
+            </div>
           </div>
         </Section>
 
         <footer className="relative z-10 border-t border-[color:var(--border)] py-8 text-center text-sm text-[color:var(--muted-foreground)]">
           <p>
-            © 2026 <span className="text-foreground">Palaka Bhargava Venkata Ramudu</span> · Java Backend Developer
+            (c) 2026 <span className="text-foreground">Palaka Bhargava Venkata Ramudu</span> | Java Backend Developer
           </p>
-          <p className="mt-1 font-mono text-xs opacity-70">crafted with care, deployed with caffeine ☕</p>
+          <p className="mt-1 font-mono text-xs opacity-70">Java Backend Developer | Building backend systems</p>
         </footer>
       </main>
 
@@ -612,10 +692,10 @@ Changes to be made:
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={`back-top ${showTop ? "visible" : ""}`}
       >
-        ↑
+        UP
       </button>
 
-      {/* Blog modal */}
+      {/* Learning note modal */}
       {openPost !== null && (
         <div className="modal-backdrop open" onClick={() => setOpenPost(null)}>
           <div className="modal-card glass" onClick={(e) => e.stopPropagation()}>
@@ -625,7 +705,7 @@ Changes to be made:
                 <h3 className="mt-1 font-display text-2xl font-bold">{BLOG_POSTS[openPost].title}</h3>
               </div>
               <button onClick={() => setOpenPost(null)} className="text-[color:var(--muted-foreground)] text-2xl leading-none">
-                ×
+                X
               </button>
             </div>
             <p className="mt-4 leading-relaxed text-[color:var(--muted-foreground)]">
@@ -699,7 +779,7 @@ function SocialLink({
         <div className="font-display font-semibold">{label}</div>
         <div className="text-xs text-[color:var(--muted-foreground)]">{handle}</div>
       </div>
-      <span className="text-[color:var(--muted-foreground)] group-hover:text-primary">↗</span>
+      <span className="text-[color:var(--muted-foreground)] group-hover:text-primary">-&gt;</span>
     </a>
   );
 }
